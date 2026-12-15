@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dudu & Bubu | Barışalım Mı?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #fff1f3 0%, #fde2e4 55%, #f9d8dc 100%);
+      overflow-x: hidden;
+      text-align: center;
+      padding: 24px;
+      position: relative;
+    }
+    .container {
+      max-width: 720px;
+      width: 100%;
+      z-index: 2;
+    }
+    h1 {
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+      color: #2b2325;
+      margin-bottom: 22px;
+      line-height: 1.35;
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    #yesBtn {
+      background-color: #22a652;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 32px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(34, 166, 82, 0.28);
+      transition: all 0.2s ease;
+    }
+    #yesBtn:hover {
+      background-color: #1c8e46;
+      transform: translateY(-1px);
+    }
+    #noBtn {
+      background-color: #e03e52;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(224, 62, 82, 0.22);
+      transition: all 0.2s ease;
+    }
+    #noBtn:hover {
+      background-color: #c53143;
+    }
+    .stage-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      padding: 22px 18px 16px;
+      box-shadow: 0 12px 30px rgba(120, 62, 74, 0.1);
+      display: inline-block;
+      max-width: 100%;
+    }
+    .caption {
+      margin-top: 10px;
+      font-size: 0.98rem;
+      color: #5c494e;
+      font-weight: 600;
+    }
+    .success {
+      display: none;
+    }
+    .success h2 {
+      font-size: clamp(1.5rem, 3.4vw, 2.15rem);
+      color: #2b2325;
+      margin-bottom: 18px;
+    }
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 1.4rem;
+      animation: floatUp linear forwards;
+      opacity: 0.85;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.85) rotate(0deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-108vh) scale(1.25) rotate(18deg);
+        opacity: 0;
+      }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+    @keyframes hugPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .sway {
+      transform-origin: bottom center;
+      animation: sway 2.8s ease-in-out infinite;
+    }
+    .hug-anim {
+      transform-origin: center;
+      animation: hugPulse 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-layer" id="heartsLayer"></div>
+
+  <div class="container" id="askScreen">
+    <h1>Dudu ve Bubu adına özür dilerim... Barışalım mı?</h1>
+    <div class="buttons">
+      <button id="yesBtn">Evet</button>
+      <button id="noBtn">Hayır</button>
+    </div>
+
+    <div class="stage-card">
+      <svg id="sadScene" width="440" height="250" viewBox="0 0 440 250" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="220" cy="222" rx="175" ry="15" fill="#f3c6cc" opacity="0.7" />
+        <g id="duduGroup" class="sway">
+          <circle cx="96" cy="116" r="16" fill="#9c6b43" stroke="#4a3121" stroke-width="3" />
+          <circle cx="154" cy="116" r="16" fill="#9c6b43" stroke="#4a3121" stroke-width="3" />
+          <ellipse cx="125" cy="186" rx="34" ry="34" fill="#a97449" stroke="#4a3121" stroke-width="3" />
+          <ellipse cx="125" cy="189" rx="20" ry="21" fill="#e6c3a1" />
+          <ellipse cx="125" cy="142" rx="42" ry="36" fill="#a97449" stroke="#4a3121" stroke-width="3" />
+          <circle cx="110" cy="138" r="4.5" fill="#2d1e15" />
+          <circle cx="140" cy="138" r="4.5" fill="#2d1e15" />
+          <path d="M105 144 Q103 156 105 164" stroke="#6ec6ff" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <path d="M145 144 Q147 156 145 164" stroke="#6ec6ff" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <ellipse cx="125" cy="146" rx="6" ry="4.5" fill="#4a3121" />
+          <path d="M117 156 Q125 149 133 156" stroke="#4a3121" stroke-width="2.8" fill="none" stroke-linecap="round" />
+          <path d="M152 178 Q174 172 186 164" stroke="#a97449" stroke-width="11" fill="none" stroke-linecap="round" />
+          <path d="M152 178 Q174 172 186 164" stroke="#4a3121" stroke-width="3" fill="none" stroke-linecap="round" />
+          <circle cx="192" cy="160" r="10" fill="#ff758f" stroke="#8c2d42" stroke-width="2.5" />
+          <circle cx="184" cy="154" r="6.5" fill="#ff8fa3" stroke="#8c2d42" stroke-width="2" />
+          <circle cx="200" cy="154" r="6.5" fill="#ff8fa3" stroke="#8c2d42" stroke-width="2" />
+          <circle cx="192" cy="160" r="4" fill="#ffe5ec" />
+          <path d="M188 170 Q192 186 196 196" stroke="#4f9d69" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <ellipse cx="106" cy="216" rx="14" ry="8" fill="#a97449" stroke="#4a3121" stroke-width="3" />
+          <ellipse cx="144" cy="216" rx="14" ry="8" fill="#a97449" stroke="#4a3121" stroke-width="3" />
+        </g>
+
+        <g id="bubuGroup">
+          <circle cx="286" cy="118" r="15" fill="#ffffff" stroke="#4a3d42" stroke-width="3" />
+          <circle cx="342" cy="118" r="15" fill="#ffffff" stroke="#4a3d42" stroke-width="3" />
+          <ellipse cx="314" cy="186" rx="33" ry="33" fill="#ffffff" stroke="#4a3d42" stroke-width="3" />
+          <ellipse cx="314" cy="143" rx="40" ry="35" fill="#ffffff" stroke="#4a3d42" stroke-width="3" />
+          <ellipse cx="293" cy="151" rx="7" ry="4.5" fill="#ffb3c1" opacity="0.85" />
+          <ellipse cx="335" cy="151" rx="7" ry="4.5" fill="#ffb3c1" opacity="0.85" />
+          <path d="M295 137 L306 141" stroke="#4a3d42" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M333 137 L322 141" stroke="#4a3d42" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="300" cy="143" r="4.2" fill="#4a3d42" />
+          <circle cx="328" cy="143" r="4.2" fill="#4a3d42" />
+          <ellipse cx="314" cy="148" rx="5.5" ry="4" fill="#4a3d42" />
+          <path d="M308 157 Q314 153 320 157" stroke="#4a3d42" stroke-width="2.6" fill="none" stroke-linecap="round" />
+          <path d="M286 176 Q314 185 338 174" stroke="#4a3d42" stroke-width="3" fill="none" stroke-linecap="round" />
+          <ellipse cx="296" cy="216" rx="13.5" ry="8" fill="#ffffff" stroke="#4a3d42" stroke-width="3" />
+          <ellipse cx="332" cy="216" rx="13.5" ry="8" fill="#ffffff" stroke="#4a3d42" stroke-width="3" />
+        </g>
+      </svg>
+      <div class="caption" id="stageCaption">Dudu elinde çiçekle bekliyor...</div>
+    </div>
+  </div>
+
+  <div class="container success" id="successScreen">
+    <h2>Evet diyeceğini biliyordum! Barıştık artık &lt;3</h2>
+    <div class="stage-card">
+      <svg class="hug-anim" width="440" height="250" viewBox="0 0 440 250" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="220" cy="222" rx="165" ry="15" fill="#f3c6cc" opacity="0.75" />
+        <path d="M220 68 C220 68 192 46 192 29 C192 18 201 11 210 11 C215 11 218 14 220 18 C222 14 225 11 230 11 C239 11 248 18 248 29 C248 46 220 68 220 68 Z" fill="#ff4d6d" />
+        <g>
+          <circle cx="164" cy="116" r="15" fill="#9c6b43" stroke="#4a3121" stroke-width="3" />
+          <circle cx="214" cy="116" r="15" fill="#9c6b43" stroke="#4a3121" stroke-width="3" />
+          <ellipse cx="192" cy="185" rx="34" ry="34" fill="#a97449" stroke="#4a3121" stroke-width="3" />
+          <ellipse cx="192" cy="142" rx="40" ry="34" fill="#a97449" stroke="#4a3121" stroke-width="3" />
+          <path d="M174 139 Q179 133 184 139" stroke="#4a3121" stroke-width="3" fill="none" stroke-linecap="round" />
+          <path d="M202 139 Q207 133 212 139" stroke="#4a3121" stroke-width="3" fill="none" stroke-linecap="round" />
+          <ellipse cx="173" cy="148" rx="6.5" ry="4" fill="#ff9ebb" opacity="0.8" />
+          <ellipse cx="211" cy="148" rx="6.5" ry="4" fill="#ff9ebb" opacity="0.8" />
+          <path d="M185 153 Q193 161 201 153" stroke="#4a3121" stroke-width="2.8" fill="none" stroke-linecap="round" />
+        </g>
+
+        <g>
+          <circle cx="226" cy="116" r="15" fill="#ffffff" stroke="#4a3d42" stroke-width="3" />
+          <circle cx="276" cy="116" r="15" fill="#ffffff" stroke="#4a3d42" stroke-width="3" />
+          <ellipse cx="248" cy="185" rx="34" ry="34" fill="#ffffff" stroke="#4a3d42" stroke-width="3" />
+          <ellipse cx="248" cy="142" rx="40" ry="34" fill="#ffffff" stroke="#4a3d42" stroke-width="3" />
+          <path d="M230 139 Q235 133 240 139" stroke="#4a3d42" stroke-width="3" fill="none" stroke-linecap="round" />
+          <path d="M258 139 Q263 133 268 139" stroke="#4a3d42" stroke-width="3" fill="none" stroke-linecap="round" />
+          <ellipse cx="229" cy="148" rx="6.5" ry="4" fill="#ffb3c1" opacity="0.85" />
+          <ellipse cx="267" cy="148" rx="6.5" ry="4" fill="#ffb3c1" opacity="0.85" />
+          <path d="M240 153 Q248 161 256 153" stroke="#4a3d42" stroke-width="2.8" fill="none" stroke-linecap="round" />
+        </g>
+
+        <path d="M196 176 Q220 186 244 176" stroke="#4a3121" stroke-width="9" fill="none" stroke-linecap="round" />
+        <path d="M196 176 Q220 186 244 176" stroke="#4a3d42" stroke-width="3" fill="none" stroke-linecap="round" />
+        <ellipse cx="176" cy="216" rx="14" ry="8" fill="#a97449" stroke="#4a3121" stroke-width="3" />
+        <ellipse cx="264" cy="216" rx="14" ry="8" fill="#ffffff" stroke="#4a3d42" stroke-width="3" />
+      </svg>
+      <div class="caption">Dudu ve Bubu barıştı! ❤️</div>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const askScreen = document.getElementById("askScreen");
+    const successScreen = document.getElementById("successScreen");
+    const stageCaption = document.getElementById("stageCaption");
+    const heartsLayer = document.getElementById("heartsLayer");
+
+    const noSteps = [
+      { btn: "Emin misin?", caption: "Bubu hala biraz kırgın ama Dudu vazgeçmiyor..." },
+      { btn: "Gerçekten mi?", caption: "Dudu'nun çiçekleri solmadan barışsak mı?" },
+      { btn: "Bir daha düşün...", caption: "Bak Evet butonu büyümeye başladı bile!" },
+      { btn: "Son kararın mı?", caption: "Bubu da yumuşamaya başladı, hadi bas Evet'e!" },
+      { btn: "Kalbimi kırıyorsun :(", caption: "Dudu gözyaşlarını tutamıyor..." },
+      { btn: "Artık Evet de!", caption: "Koskoca buton oldu, kaçış yok!" }
+    ];
+
+    let noClickCount = 0;
+    let fontSize = 1.15;
+    let padY = 14;
+    let padX = 32;
+
+    function spawnHeart(isCelebration = false) {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      const pool = isCelebration ? ["❤️", "💖", "💕", "🧸", "✨"] : ["💗", "🤍", "🌸"];
+      heart.textContent = pool[Math.floor(Math.random() * pool.length)];
+      heart.style.left = `${Math.random() * 96}%`;
+      heart.style.fontSize = `${1.1 + Math.random() * 1.4}rem`;
+      const duration = 3.2 + Math.random() * 2.5;
+      heart.style.animationDuration = `${duration}s`;
+      heartsLayer.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000);
+    }
+
+    noBtn.addEventListener("click", () => {
+      const step = noSteps[noClickCount % noSteps.length];
+      noBtn.textContent = step.btn;
+      stageCaption.textContent = step.caption;
+      noClickCount++;
+
+      fontSize += 0.65;
+      padY += 12;
+      padX += 24;
+
+      yesBtn.style.fontSize = `${fontSize}rem`;
+      yesBtn.style.padding = `${padY}px ${padX}px`;
+
+      spawnHeart(false);
+    });
+
+    yesBtn.addEventListener("click", () => {
+      askScreen.style.display = "none";
+      successScreen.style.display = "block";
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => spawnHeart(true), i * 110);
+      }
+    });
+  </script>
+</body>
+</html>
